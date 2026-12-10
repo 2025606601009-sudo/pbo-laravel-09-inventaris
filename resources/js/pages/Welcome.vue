@@ -5,8 +5,6 @@ import {
     ChartColumn,
     CircleGauge,
     Package,
-    Image as ImageIcon,
-    Play,
 } from '@lucide/vue';
 import { dashboard, login, register } from '@/routes';
 
@@ -229,13 +227,6 @@ const categories = [
                 </div>
             </section>
 
-            <section class="mb-14 rounded-3xl border bg-card p-6 sm:p-9">
-                <div class="max-w-2xl"><p class="text-sm font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">Dokumentasi tugas</p><h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Bukti proyek akan dilengkapi</h2><p class="mt-2 text-sm leading-6 text-muted-foreground">Bagian ini mengingatkan bukti yang perlu ditambahkan sebelum tugas dikumpulkan. Belum ada tautan demo atau berkas screenshot yang dipasang.</p></div>
-                <div class="mt-6 grid gap-4 md:grid-cols-2">
-                    <div class="flex gap-4 rounded-2xl bg-muted/70 p-5"><span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300"><ImageIcon class="size-5" /></span><div><h3 class="font-semibold">Screenshot aplikasi</h3><p class="mt-1 text-sm leading-6 text-muted-foreground">Belum diunggah. Simpan bukti halaman aplikasi ke folder <code class="rounded bg-background px-1.5 py-0.5">docs/screenshots/</code> dan cantumkan pada README.</p></div></div>
-                    <div class="flex gap-4 rounded-2xl bg-muted/70 p-5"><span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"><Play class="size-5" /></span><div><h3 class="font-semibold">Video demonstrasi</h3><p class="mt-1 text-sm leading-6 text-muted-foreground">Belum diunggah. Rekam alur penggunaan, unggah ke YouTube atau Google Drive, lalu tambahkan tautannya ke README.</p></div></div>
-                </div>
-            </section>
         </main>
 
         <footer class="border-t bg-card">
