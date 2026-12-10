@@ -2,7 +2,20 @@
 
 Aplikasi web untuk membantu toko mencatat barang, memantau persediaan, dan melihat transaksi stok dalam satu tempat. Dibuat dengan Laravel, Inertia.js, dan Vue.
 
-Repository: [pbo-laravel-09-inventaris](https://github.com/2025606601009-sudo/pbo-laravel-09-inventaris)
+## Identitas
+
+| Keterangan | Isi |
+| --- | --- |
+| Nama | Khoiria Ulfa |
+| NPM | 2025606601009 |
+| Kelas | PBO-A |
+| Dosen | Bakoro, S.Kom., M.T.I. |
+| Tahun akademik | 2025–sekarang |
+
+## Tautan Proyek
+
+- Repository GitHub: [pbo-laravel-09-inventaris](https://github.com/2025606601009-sudo/pbo-laravel-09-inventaris)
+- Video demonstrasi: **Belum diunggah** — tambahkan tautan YouTube atau Google Drive setelah tersedia.
 
 ## Fitur
 
