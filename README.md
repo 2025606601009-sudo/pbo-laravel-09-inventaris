@@ -8,15 +8,17 @@ Aplikasi web untuk membantu toko mencatat barang, memantau persediaan, dan melih
 | --- | --- |
 | Nama | Khoiria Ulfa |
 | NPM | 2025606601009 |
-| Kelas | PBO-A |
+| Kelas | A |
+| Semester | 3 |
+| Mata Kuliah | Pemograman Berorientasi Objek |
 | Dosen | Bakoro, S.Kom., M.T.I. |
 | Tahun akademik | 2025–sekarang |
 
 ## Tautan Proyek
 
 - Repository GitHub: [pbo-laravel-09-inventaris](https://github.com/2025606601009-sudo/pbo-laravel-09-inventaris)
-- Video demonstrasi: **Belum diunggah** — tambahkan tautan YouTube atau Google Drive setelah tersedia.
-
+- Video demonstrasi: **Belum diunggah**
+  
 ## Fitur
 
 - Dashboard ringkas dengan informasi barang dan stok menipis.
