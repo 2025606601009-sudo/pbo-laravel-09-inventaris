@@ -28,6 +28,20 @@ Aplikasi web untuk membantu toko mencatat barang, memantau persediaan, dan melih
 - Laporan stok dan transaksi dengan pencarian serta filter.
 - Hak akses admin untuk pengelolaan data master.
 
+  ## Tampilan Aplikasi
+
+### Beranda
+![Beranda aplikasi inventaris](docs/screenshots/beranda.png)
+
+### Login
+![Halaman login](docs/screenshots/login.png)
+
+### Dashboard
+![Dashboard inventaris](docs/screenshots/dashboard.png)
+
+### Riwayat Transaksi
+![Riwayat transaksi stok](docs/screenshots/transaksi.png)
+
 ## Teknologi
 
 - PHP dan Laravel
