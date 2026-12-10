@@ -10,14 +10,11 @@ serta laporan stok dan riwayat transaksi. Seluruh antarmuka menggunakan bahasa
 Indonesia.
 
 ## Identitas Mahasiswa
-
-> Periksa kembali ejaan nama dosen dan kelas sebelum mengumpulkan tugas.
-
 | Keterangan | Isi |
 | --- | --- |
 | Nama Mahasiswa | Khoiria Ulfa |
 | NPM | 2025606601009 |
-| Kelas | PBO-A (sesuaikan bila berbeda) |
+| Kelas | PBO-A |
 | Mata Kuliah | Pemrograman Berorientasi Objek |
 | Dosen Pengampu | Bakoro, S.Kom., M.T.I. (periksa ejaan resmi) |
 | Tahun Akademik | 2025–sekarang |
