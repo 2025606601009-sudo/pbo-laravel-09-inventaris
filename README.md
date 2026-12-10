@@ -11,16 +11,16 @@ Indonesia.
 
 ## Identitas Mahasiswa
 
-> Lengkapi bagian ini sebelum mengumpulkan tugas.
+> Periksa kembali ejaan nama dosen dan kelas sebelum mengumpulkan tugas.
 
 | Keterangan | Isi |
 | --- | --- |
-| Nama Mahasiswa | `[Isi Nama Mahasiswa]` |
-| NPM | `[Isi NPM]` |
-| Kelas | `[Isi Kelas]` |
+| Nama Mahasiswa | Khoiria Ulfa |
+| NPM | 2025606601009 |
+| Kelas | PBO-A (sesuaikan bila berbeda) |
 | Mata Kuliah | Pemrograman Berorientasi Objek |
-| Dosen Pengampu | `[Isi Nama Dosen]` |
-| Tahun Akademik | `[Isi Tahun Akademik]` |
+| Dosen Pengampu | Bakoro, S.Kom., M.T.I. (periksa ejaan resmi) |
+| Tahun Akademik | 2025–sekarang |
 
 ## Teknologi yang Digunakan
 
@@ -342,9 +342,9 @@ Tautan video: `[Isi tautan Google Drive / YouTube]`
 
 ## Panduan Commit Git Bertahap
 
-Proyek ini **tidak** melakukan commit atau push otomatis. Jalankan perintah
-berikut secara manual jika ingin menyimpan riwayat pekerjaan. Ganti
-`[isi-url-repository]` dengan alamat repository milik sendiri.
+Proyek ini **tidak** melakukan commit atau push otomatis. Repository tugas:
+https://github.com/2025606601009-sudo/pbo-laravel-09-inventaris. Jalankan
+perintah berikut secara manual jika ingin menyimpan riwayat pekerjaan.
 
 1. Inisialisasi repository (hanya sekali, jika belum ada).
 
@@ -389,7 +389,7 @@ berikut secara manual jika ingin menyimpan riwayat pekerjaan. Ganti
 4. Hubungkan ke repository daring dan unggah secara manual.
 
    ```bash
-   git remote add origin [isi-url-repository]
+   git remote add origin https://github.com/2025606601009-sudo/pbo-laravel-09-inventaris.git
    git branch -M main
    git push -u origin main
    ```

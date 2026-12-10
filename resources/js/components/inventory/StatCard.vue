@@ -20,10 +20,12 @@ const toneClasses: Record<string, string> = {
 </script>
 
 <template>
-    <div class="rounded-xl border bg-card p-5 shadow-xs">
+    <div class="group rounded-xl border bg-card p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
         <div class="flex items-start justify-between gap-3">
             <p class="text-sm font-medium text-muted-foreground">{{ title }}</p>
-            <slot name="icon" />
+            <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
+                <slot name="icon" />
+            </span>
         </div>
         <p class="mt-3 text-3xl font-semibold tracking-tight" :class="toneClasses[tone]">
             {{ value }}
