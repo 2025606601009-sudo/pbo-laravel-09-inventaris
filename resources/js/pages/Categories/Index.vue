@@ -44,7 +44,7 @@ function deleteCategory(category: Category): void {
             </template>
         </PageHeader>
 
-        <div class="rounded-xl border bg-card shadow-xs">
+        <div class="inventory-panel">
             <div v-if="categories.data.length === 0" class="p-5">
                 <EmptyState
                     title="Belum ada kategori"
@@ -62,8 +62,8 @@ function deleteCategory(category: Category): void {
             </div>
 
             <div v-else class="overflow-x-auto">
-                <table class="w-full text-sm">
-                    <thead class="bg-muted/50 text-left text-xs uppercase text-muted-foreground">
+                <table class="inventory-table">
+                    <thead class="inventory-table-head">
                         <tr>
                             <th class="px-4 py-3 font-medium">Nama Kategori</th>
                             <th class="px-4 py-3 font-medium">Deskripsi</th>
@@ -75,7 +75,7 @@ function deleteCategory(category: Category): void {
                         <tr v-for="category in categories.data" :key="category.id">
                             <td class="px-4 py-3">
                                 <span class="flex items-center gap-2 font-medium">
-                                    <Tags class="size-4 text-muted-foreground" />
+                                    <span class="flex size-8 items-center justify-center rounded-lg bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300"><Tags class="size-4" /></span>
                                     {{ category.name }}
                                 </span>
                             </td>

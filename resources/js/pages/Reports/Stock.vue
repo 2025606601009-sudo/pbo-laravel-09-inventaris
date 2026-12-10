@@ -141,7 +141,7 @@ function printReport(): void {
         </div>
 
         <form
-            class="grid gap-3 rounded-xl border bg-card p-4 shadow-xs md:grid-cols-5"
+            class="inventory-filter md:grid-cols-5"
             @submit.prevent="applyFilters"
         >
             <div class="md:col-span-2">
@@ -187,7 +187,7 @@ function printReport(): void {
             </div>
         </form>
 
-        <div class="rounded-xl border bg-card shadow-xs">
+        <div class="inventory-panel">
             <div v-if="items.data.length === 0" class="p-5">
                 <EmptyState
                     title="Tidak ada data stok"
@@ -196,8 +196,8 @@ function printReport(): void {
             </div>
 
             <div v-else class="overflow-x-auto">
-                <table class="w-full text-sm">
-                    <thead class="bg-muted/50 text-left text-xs uppercase text-muted-foreground">
+                <table class="inventory-table">
+                    <thead class="inventory-table-head">
                         <tr>
                             <th class="px-4 py-3 font-medium">Kode</th>
                             <th class="px-4 py-3 font-medium">Nama Barang</th>

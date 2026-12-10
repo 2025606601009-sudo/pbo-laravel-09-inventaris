@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
-import { Pencil, Plus, Trash, Truck } from '@lucide/vue';
+import { Pencil, Plus, Trash } from '@lucide/vue';
 import EmptyState from '@/components/inventory/EmptyState.vue';
 import PageHeader from '@/components/inventory/PageHeader.vue';
 import Pagination from '@/components/inventory/Pagination.vue';
@@ -16,6 +16,17 @@ defineOptions({
 defineProps<{
     suppliers: Paginated<Supplier>;
 }>();
+
+const avatarColors = [
+    'bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300',
+    'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300',
+    'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300',
+    'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300',
+];
+
+function avatarColor(id: number): string {
+    return avatarColors[id % avatarColors.length] ?? avatarColors[0];
+}
 
 function deleteSupplier(supplier: Supplier): void {
     if (!window.confirm(`Hapus supplier "${supplier.name}"?`)) {
@@ -44,7 +55,7 @@ function deleteSupplier(supplier: Supplier): void {
             </template>
         </PageHeader>
 
-        <div class="rounded-xl border bg-card shadow-xs">
+        <div class="inventory-panel">
             <div v-if="suppliers.data.length === 0" class="p-5">
                 <EmptyState
                     title="Belum ada supplier"
@@ -62,8 +73,8 @@ function deleteSupplier(supplier: Supplier): void {
             </div>
 
             <div v-else class="overflow-x-auto">
-                <table class="w-full text-sm">
-                    <thead class="bg-muted/50 text-left text-xs uppercase text-muted-foreground">
+                <table class="inventory-table">
+                    <thead class="inventory-table-head">
                         <tr>
                             <th class="px-4 py-3 font-medium">Nama Supplier</th>
                             <th class="px-4 py-3 font-medium">Kontak</th>
@@ -75,8 +86,8 @@ function deleteSupplier(supplier: Supplier): void {
                     <tbody class="divide-y">
                         <tr v-for="supplier in suppliers.data" :key="supplier.id">
                             <td class="px-4 py-3">
-                                <span class="flex items-center gap-2 font-medium">
-                                    <Truck class="size-4 text-muted-foreground" />
+                                <span class="flex items-center gap-3 font-medium">
+                                    <span class="flex size-9 shrink-0 items-center justify-center rounded-xl text-xs font-bold" :class="avatarColor(supplier.id)">{{ supplier.name.slice(0, 2).toUpperCase() }}</span>
                                     {{ supplier.name }}
                                 </span>
                                 <p class="max-w-xs truncate text-xs text-muted-foreground">

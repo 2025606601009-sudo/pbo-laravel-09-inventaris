@@ -324,6 +324,10 @@ video demonstrasi pada laporan.
 
 ### Video Demonstrasi
 
+Status: **belum diunggah**. Setelah video selesai direkam, unggah secara terpisah
+ke YouTube atau Google Drive dan ganti teks tautan di bawah. Jangan memasukkan
+tautan sebelum videonya benar-benar tersedia.
+
 Rekam video singkat (5–10 menit) yang memperlihatkan alur:
 
 1. Registrasi akun baru dan login.
@@ -335,7 +339,7 @@ Rekam video singkat (5–10 menit) yang memperlihatkan alur:
 7. Membuka dashboard, laporan stok, dan laporan transaksi.
 8. Menunjukkan tampilan responsif pada layar kecil.
 
-Tautan video: `[Isi tautan Google Drive / YouTube]`
+Tautan video demo: **Belum tersedia — tambahkan URL YouTube/Google Drive setelah diunggah.**
 
 ## Panduan Commit Git Bertahap
 

@@ -202,7 +202,7 @@ function deleteItem(): void {
             </section>
         </div>
 
-        <section class="rounded-xl border bg-card shadow-xs">
+        <section class="inventory-panel">
             <div class="border-b px-5 py-4">
                 <h2 class="font-semibold">Riwayat Transaksi Barang</h2>
                 <p class="text-sm text-muted-foreground">
@@ -215,8 +215,8 @@ function deleteItem(): void {
             </div>
 
             <div v-else class="overflow-x-auto">
-                <table class="w-full text-sm">
-                    <thead class="bg-muted/50 text-left text-xs uppercase text-muted-foreground">
+                <table class="inventory-table">
+                    <thead class="inventory-table-head">
                         <tr>
                             <th class="px-4 py-3 font-medium">Tanggal</th>
                             <th class="px-4 py-3 font-medium">Jenis</th>

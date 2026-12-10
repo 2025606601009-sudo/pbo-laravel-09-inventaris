@@ -44,7 +44,7 @@ function deleteLocation(location: Location): void {
             </template>
         </PageHeader>
 
-        <div class="rounded-xl border bg-card shadow-xs">
+        <div class="inventory-panel">
             <div v-if="locations.data.length === 0" class="p-5">
                 <EmptyState
                     title="Belum ada lokasi"
@@ -62,8 +62,8 @@ function deleteLocation(location: Location): void {
             </div>
 
             <div v-else class="overflow-x-auto">
-                <table class="w-full text-sm">
-                    <thead class="bg-muted/50 text-left text-xs uppercase text-muted-foreground">
+                <table class="inventory-table">
+                    <thead class="inventory-table-head">
                         <tr>
                             <th class="px-4 py-3 font-medium">Nama Lokasi</th>
                             <th class="px-4 py-3 font-medium">Deskripsi</th>
@@ -75,7 +75,7 @@ function deleteLocation(location: Location): void {
                         <tr v-for="location in locations.data" :key="location.id">
                             <td class="px-4 py-3">
                                 <span class="flex items-center gap-2 font-medium">
-                                    <MapPin class="size-4 text-muted-foreground" />
+                                    <span class="flex size-8 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300"><MapPin class="size-4" /></span>
                                     {{ location.name }}
                                 </span>
                             </td>

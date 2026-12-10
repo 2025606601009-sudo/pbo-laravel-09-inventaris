@@ -61,6 +61,21 @@ const isAdmin = computed(() => page.props.auth.user?.role === 'admin');
             </template>
         </PageHeader>
 
+        <section class="relative isolate overflow-hidden rounded-2xl border bg-emerald-950 shadow-sm">
+            <img
+                src="https://images.unsplash.com/photo-1627309366653-2dedc084cdf1?auto=format&fit=crop&w=1500&q=80"
+                alt="Rak-rak persediaan di gudang"
+                class="absolute inset-0 -z-20 size-full object-cover opacity-60"
+                loading="lazy"
+            />
+            <div class="absolute inset-0 -z-10 bg-gradient-to-r from-emerald-950 via-emerald-950/90 to-emerald-950/25" />
+            <div class="max-w-2xl px-6 py-8 text-white sm:px-8 sm:py-10">
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-200">Ruang kendali persediaan</p>
+                <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Semua pergerakan stok tercatat.</h2>
+                <p class="mt-2 max-w-xl text-sm leading-6 text-emerald-50/85">Tinjau kondisi barang, cek peringatan minimum, dan catat transaksi dari satu dashboard.</p>
+            </div>
+        </section>
+
         <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <StatCard
                 title="Jumlah Barang"
@@ -125,7 +140,7 @@ const isAdmin = computed(() => page.props.auth.user?.role === 'admin');
         </div>
 
         <div class="grid gap-6 xl:grid-cols-5">
-            <section class="rounded-xl border bg-card shadow-xs xl:col-span-2">
+            <section class="inventory-panel xl:col-span-2">
                 <div class="flex items-center justify-between border-b px-5 py-4">
                     <div>
                         <h2 class="font-semibold">Peringatan Stok</h2>
@@ -182,7 +197,7 @@ const isAdmin = computed(() => page.props.auth.user?.role === 'admin');
                 </ul>
             </section>
 
-            <section class="rounded-xl border bg-card shadow-xs xl:col-span-3">
+            <section class="inventory-panel xl:col-span-3">
                 <div class="flex items-center justify-between border-b px-5 py-4">
                     <div>
                         <h2 class="font-semibold">Transaksi Terbaru</h2>
@@ -215,8 +230,8 @@ const isAdmin = computed(() => page.props.auth.user?.role === 'admin');
                 </div>
 
                 <div v-else class="overflow-x-auto">
-                    <table class="w-full text-sm">
-                        <thead class="bg-muted/50 text-left text-xs uppercase text-muted-foreground">
+                    <table class="inventory-table">
+                        <thead class="inventory-table-head">
                             <tr>
                                 <th class="px-5 py-3 font-medium">Tanggal</th>
                                 <th class="px-5 py-3 font-medium">Barang</th>
