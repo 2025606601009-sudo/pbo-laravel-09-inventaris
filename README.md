@@ -28,7 +28,7 @@ Aplikasi web untuk membantu toko mencatat barang, memantau persediaan, dan melih
 - Laporan stok dan transaksi dengan pencarian serta filter.
 - Hak akses admin untuk pengelolaan data master.
 
-  ## Tampilan Aplikasi
+## Tampilan Aplikasi
 
 ### Beranda
 ![Beranda aplikasi inventaris](docs/screenshots/beranda.png)
