@@ -10,7 +10,7 @@ Aplikasi web untuk membantu toko mencatat barang, memantau persediaan, dan melih
 | NPM | 2025606601009 |
 | Kelas | A |
 | Semester | 3 |
-| Mata Kuliah | Pemograman Berorientasi Objek |
+| Mata Kuliah | Pemrograman Berorientasi Objek |
 | Dosen | Bakoro, S.Kom., M.T.I. |
 | Tahun akademik | 2025–sekarang |
 
@@ -44,10 +44,11 @@ Aplikasi web untuk membantu toko mencatat barang, memantau persediaan, dan melih
 
 ## Teknologi
 
-- PHP dan Laravel
-- Vue 3, TypeScript, Inertia.js
-- Tailwind CSS
-- SQLite (bawaan), dengan dukungan konfigurasi MySQL/PostgreSQL
+- PHP 8.5.13 dan Laravel 13.46.0
+- Vue 3, TypeScript, Inertia.js, dan Tailwind CSS
+- Database konfigurasi bawaan: SQLite; MySQL dapat digunakan setelah konfigurasi `.env` dan migrasi.
+
+> Catatan database: proyek ini dikembangkan dengan SQLite. XAMPP pada lingkungan pengembangan menyediakan MariaDB 10.1.10; versi ini tidak dicatat sebagai MySQL dan belum dipakai oleh aplikasi.
 
 ## Menjalankan di Lokal
 
@@ -58,7 +59,7 @@ composer install
 npm install
 ```
 
-Siapkan file lingkungan dan database, lalu jalankan migrasi:
+Siapkan file lingkungan. Konfigurasi bawaan menggunakan SQLite; pastikan file `database/database.sqlite` tersedia. Lalu jalankan:
 
 ```bash
 copy .env.example .env
@@ -66,7 +67,18 @@ php artisan key:generate
 php artisan migrate
 ```
 
-Untuk SQLite, pastikan `database/database.sqlite` tersedia. Jalankan aplikasi:
+Untuk menggunakan MySQL yang kompatibel, buat database `inventaris_khoiria`, lalu ubah nilai berikut pada `.env`:
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=inventaris_khoiria
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Jalankan `php artisan migrate` setelah konfigurasi database. Kemudian jalankan aplikasi:
 
 ```bash
 composer dev
@@ -94,20 +106,20 @@ Tabel ini menunjukkan hubungan materi praktikum dengan bagian proyek. Nomor meng
 
 | No. | Materi | Penerapan pada proyek |
 | --- | --- | --- |
-| 1 | Pengenalan PBO dan Laravel | Struktur aplikasi Laravel ada di `app/`, `routes/`, `database/`, dan `resources/`; konfigurasi proyek ada di `composer.json` dan `.env.example`. |
-| 2 | Class dan object | Model `Item`, `Category`, `Supplier`, `Location`, `StockMovement`, serta class domain transaksi stok. |
-| 3 | Property dan method | Property dan method bisnis ada di `app/Domain/Stock/StockMovement.php`, model, dan service. |
-| 4 | Constructor dan destructor | Constructor menginisialisasi transaksi pada `StockMovement` dan `StockAlert`. Destructor khusus tidak digunakan karena class tidak mengelola resource manual; indikator minimum tugas meminta class dengan constructor. |
-| 5 | Encapsulation | Property transaksi menggunakan akses `protected`; pembuatan kode barang memakai constructor `private` pada `ItemCodeGenerator`. |
-| 6 | Inheritance | `InboundStock` dan `OutboundStock` mewarisi `StockMovement`. |
-| 7 | Polymorphism | Kedua subclass memiliki implementasi berbeda untuk `type()`, `ensureStockIsAvailable()`, dan `calculateNewStock()`. |
-| 8 | Abstraction | `StockMovement` adalah abstract class yang menetapkan kerangka proses transaksi stok. |
-| 9 | Interface | `StockAlertInterface` menjadi kontrak untuk class `StockAlert`. |
-| 10 | Static, final, dan trait | Method static dipakai oleh `ItemCodeGenerator` dan `StockAlert`; class/method domain memakai `final`; `HasStockLevel` adalah trait pada model barang. |
-| 11 | Exception handling | `InsufficientStockException` menolak stok keluar berlebih dan ditangani pada `StockMovementController`. |
-| 12 | Relasi objek dan database | Enam tabel utama inventaris saling terkait melalui relasi Eloquent `belongsTo()` dan `hasMany()`, misalnya barang dengan kategori, supplier, lokasi, dan transaksi. |
-| 13 | MVC dan integrasi Laravel | Route, controller, model, form request, service, dan halaman Vue melalui Inertia bekerja bersama untuk CRUD, autentikasi, pencarian, serta laporan. |
-| 14 | Integrasi dan publikasi | Repository GitHub, riwayat commit, README, empat screenshot, serta file pengujian tersedia. Video demo belum diunggah; pengujian belum dijalankan dalam pemeriksaan ini. |
+| 1 | Pengenalan PBO dan Laravel | Struktur Laravel: `app/`, `routes/web.php`, `database/`, `resources/`; konfigurasi: `composer.json`, `.env.example`. |
+| 2 | Class dan object | Domain: `app/Domain/Stock/StockMovement.php`, `app/Domain/Stock/InboundStock.php`, `app/Domain/Stock/OutboundStock.php`, `app/Domain/Stock/StockAlert.php`; model: `app/Models/Item.php`, `app/Models/Category.php`, `app/Models/Supplier.php`, `app/Models/Location.php`. |
+| 3 | Property dan method | Property dan getter/setter transaksi: `app/Domain/Stock/StockMovement.php`; perilaku status stok: `app/Models/Concerns/HasStockLevel.php`. |
+| 4 | Constructor dan destructor | `__construct()` menginisialisasi state di `app/Domain/Stock/StockMovement.php` dan `app/Domain/Stock/StockAlert.php`. Destructor khusus tidak digunakan karena tidak ada resource manual yang perlu dibersihkan; standar minimum tugas meminta constructor. |
+| 5 | Encapsulation | Property `protected` dan getter/setter `note()`/`setNote()` di `app/Domain/Stock/StockMovement.php`; constructor `private` di `app/Domain/Inventory/ItemCodeGenerator.php`. |
+| 6 | Inheritance | `app/Domain/Stock/InboundStock.php` dan `OutboundStock.php` mewarisi `StockMovement.php`. |
+| 7 | Polymorphism | Subclass mengubah perilaku `type()`, `ensureStockIsAvailable()`, dan `calculateNewStock()` di `app/Domain/Stock/InboundStock.php` dan `app/Domain/Stock/OutboundStock.php`. |
+| 8 | Abstraction | `app/Domain/Stock/StockMovement.php` adalah abstract class dan tidak dapat diinstansiasi langsung. |
+| 9 | Interface | Kontrak `app/Domain/Stock/StockAlertInterface.php` diimplementasikan oleh `app/Domain/Stock/StockAlert.php`. |
+| 10 | Static, final, dan trait | Static: `app/Domain/Inventory/ItemCodeGenerator.php`, `app/Domain/Stock/StockAlert.php`; final class/method: `app/Domain/Stock/StockMovement.php`, `InboundStock.php`, `OutboundStock.php`; trait: `app/Models/Concerns/HasStockLevel.php`. |
+| 11 | Exception handling | `app/Domain/Stock/InsufficientStockException.php` ditangani dengan `try/catch` di `app/Http/Controllers/StockMovementController.php`. |
+| 12 | Relasi objek dan database | Relasi Eloquent ada di `app/Models/Item.php`, `Category.php`, `Supplier.php`, `Location.php`, `StockMovement.php`, dan `User.php`; tabel dibuat di `database/migrations/`. |
+| 13 | MVC dan Service Layer | Route: `routes/web.php`; controller/request: `app/Http/`; logika: `app/Services/`; model: `app/Models/`; tampilan: `resources/js/pages/`. |
+| 14 | Testing dan publikasi | Test inventaris: `tests/Feature/Inventory/ItemManagementTest.php`, `StockMovementTest.php`, dan `ReportTest.php`; repository, riwayat commit, README, dan screenshot tersedia. Hasil terakhir yang dijalankan: 56 tes lulus. Video demo belum diunggah. |
 
 Logika transaksi, dashboard, pencarian barang, dan laporan dipisahkan ke `app/Services/` agar tanggung jawab controller tetap teratur.
 

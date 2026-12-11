@@ -116,4 +116,14 @@ abstract class StockMovement
     {
         return $this->movedAt;
     }
+
+    public function note(): ?string
+    {
+        return $this->note;
+    }
+
+    public function setNote(?string $note): void
+    {
+        $this->note = $note;
+    }
 }
