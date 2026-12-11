@@ -44,11 +44,9 @@ Aplikasi web untuk membantu toko mencatat barang, memantau persediaan, dan melih
 
 ## Teknologi
 
-- PHP 8.5.13 dan Laravel 13.46.0
+- PHP 8.5.13, Laravel 13.46.0, dan MySQL 8.4.13
 - Vue 3, TypeScript, Inertia.js, dan Tailwind CSS
-- Database konfigurasi bawaan: SQLite; MySQL dapat digunakan setelah konfigurasi `.env` dan migrasi.
-
-> Catatan database: proyek ini dikembangkan dengan SQLite. XAMPP pada lingkungan pengembangan menyediakan MariaDB 10.1.10; versi ini tidak dicatat sebagai MySQL dan belum dipakai oleh aplikasi.
+- Pengujian otomatis menggunakan database SQLite sementara.
 
 ## Menjalankan di Lokal
 
@@ -59,26 +57,22 @@ composer install
 npm install
 ```
 
-Siapkan file lingkungan. Konfigurasi bawaan menggunakan SQLite; pastikan file `database/database.sqlite` tersedia. Lalu jalankan:
+Salin file konfigurasi, lalu buat database kosong di MySQL 8.4.13 melalui MySQL Workbench atau MySQL Command Line Client:
 
 ```bash
 copy .env.example .env
+```
+
+```sql
+CREATE DATABASE inventaris_khoiria CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Di `.env`, sesuaikan `DB_USERNAME` dan `DB_PASSWORD` dengan akun MySQL lokalmu. Jangan unggah `.env` ke GitHub. Setelah database dibuat, jalankan:
+
+```bash
 php artisan key:generate
 php artisan migrate
 ```
-
-Untuk menggunakan MySQL yang kompatibel, buat database `inventaris_khoiria`, lalu ubah nilai berikut pada `.env`:
-
-```dotenv
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=inventaris_khoiria
-DB_USERNAME=root
-DB_PASSWORD=
-```
-
-Jalankan `php artisan migrate` setelah konfigurasi database. Kemudian jalankan aplikasi:
 
 ```bash
 composer dev
