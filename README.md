@@ -17,7 +17,7 @@ Aplikasi web untuk membantu toko mencatat barang, memantau persediaan, dan melih
 ## Tautan Proyek
 
 - Repository GitHub: [pbo-laravel-09-inventaris](https://github.com/2025606601009-sudo/pbo-laravel-09-inventaris)
-- Video demonstrasi: **Belum diunggah**
+- Video demonstrasi: [Tonton Video Demo di YouTube](https://youtu.be/XNBvRYaISjo)
   
 ## Fitur
 
